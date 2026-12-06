@@ -4,6 +4,7 @@ email:    info@icobc.net
 version:  1.0.0
 language: en
 narrator: UK English Female
+logo:     images/ICoBC_Logo_Colour.svg
 comment:  A Knowledge-stage course for HR, education IT and wallet community professionals on how selective disclosure works, how credential formats compare on privacy, why unlinkability needs more than disclosure, and what zero-knowledge proofs could add.
 @style
 :root { --icobc-navy:#02375B; --icobc-orange:#F78222; --icobc-cyan:#5DCAE7; --icobc-lime:#B1CF37; --icobc-mist:#F1F5F8; --icobc-line:#D8E2E9; --icobc-muted:#4F6576; }
@@ -59,7 +60,7 @@ Wallets promise that people can share only what is needed. This course explains 
 | Wallet protocols and credential formats (OpenID4VC, SD-JWT VC, ISO mdoc) | Emerging | Specified for the EUDI Wallet; tooling and education profiles are still maturing. |
 | EUDI Wallet (eIDAS 2.0) | Emerging | Member States must offer at least one wallet by 24 December 2026. Germany plans its state wallet ('d-you') for 2 January 2027 with basic functions first. Regulated private sectors must accept the wallet about one year after issuance starts. Readiness varies widely between Member States. |
 
-Status as of November 2026; check before publishing.
+Status: November 2026.
 
 <details><summary>Facilitator notes</summary>
 
@@ -90,8 +91,6 @@ Two ideas help you keep the topic clear:
 - **Data minimisation** means collecting only the data you need for a stated purpose. Selective disclosure is a technical tool that supports it. The principle itself comes from data protection law and practice.
 - **Disclosure** and **proof** are different things. A holder can disclose a claim, which reveals its value. A holder can also prove a statement about a claim, such as "over 18", without revealing the birth date. The second kind of proof needs extra support in the credential or in the wallet.
 
-<!-- VERIFY: confirm that the wording of the data minimisation principle matches the wording the course owner wants to cite from the GDPR before publishing. -->
-
 ### Salted hashes: the main wallet technique
 
 The technique most relevant to current wallet formats uses salted hashes. A hash function turns any input into a fixed-length fingerprint. The same input always gives the same fingerprint, and it is not practical to work backwards from the fingerprint to the input.
@@ -107,7 +106,7 @@ When the holder presents the credential, the holder sends the signed list and on
 
 This pattern is the basis of SD-JWT VC, one of the credential formats named for the EUDI Wallet. ISO mdoc uses a related idea: each data element is hashed and the hashes are signed, so the holder can release single elements. The details differ, and Module 2 compares them.
 
-![A credential discloses only selected claims](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" role="img"><title>A credential disclosing only selected claims</title><desc>A credential signed by an issuer holds four claims. The holder sends only two of them, family name and course title, to the verifier. Date of birth and home address stay hidden as fingerprints.</desc><rect x="0" y="0" width="800" height="450" fill="%23FFFFFF"/><rect x="30" y="60" width="260" height="330" rx="6" fill="%23F1F5F8" stroke="%23D8E2E9" stroke-width="2"/><text x="50" y="92" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Credential in the wallet</text><rect x="50" y="110" width="220" height="40" rx="6" fill="%23B1CF37" stroke="%2302375B" stroke-width="2"/><text x="60" y="135" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Family name: shown</text><rect x="50" y="165" width="220" height="40" rx="6" fill="%23B1CF37" stroke="%2302375B" stroke-width="2"/><text x="60" y="190" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Course title: shown</text><rect x="50" y="220" width="220" height="40" rx="6" fill="%23FFFFFF" stroke="%234F6576" stroke-width="2" stroke-dasharray="6 4"/><text x="60" y="245" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Date of birth: hidden</text><rect x="50" y="275" width="220" height="40" rx="6" fill="%23FFFFFF" stroke="%234F6576" stroke-width="2" stroke-dasharray="6 4"/><text x="60" y="300" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Home address: hidden</text><text x="50" y="350" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Signed by the issuer</text><path d="M290 160 L500 160" stroke="%2302375B" stroke-width="2" fill="none"/><path d="M490 152 L500 160 L490 168" stroke="%2302375B" stroke-width="2" fill="none"/><text x="300" y="145" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Holder sends 2 claims</text><rect x="510" y="110" width="260" height="130" rx="6" fill="%235DCAE7" stroke="%2302375B" stroke-width="2"/><text x="530" y="145" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Verifier receives</text><text x="530" y="175" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Family name, course title,</text><text x="530" y="197" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">fingerprints, signature</text><text x="530" y="270" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Hidden claims appear only as</text><text x="530" y="292" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">fingerprints that cannot be reversed.</text></svg>)
+![A credential discloses only selected claims](images/fig-01-a-credential-discloses-only.svg)
 
 ### Other approaches and their limits
 
@@ -219,8 +218,6 @@ Two points apply to all three:
 - A format sets the technical possibilities. A wallet, an issuer profile and a verifier policy decide what happens in practice.
 - A format that supports a property does not guarantee it. For example, a format may allow single-use credentials, but an issuer may still issue one reusable credential.
 
-<!-- VERIFY: confirm the current status and naming of the W3C Verifiable Credentials data model version and data integrity specifications before publishing. -->
-
 ### Comparing privacy properties
 
 To compare formats you need a short list of properties. Use these:
@@ -234,7 +231,7 @@ To compare formats you need a short list of properties. Use these:
 
 The table below gives a cautious summary of the general position. It describes typical designs, and actual profiles may add or remove features.
 
-![Format comparison table](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" role="img"><title>Format comparison by privacy property</title><desc>A table with three formats in the columns: SD-JWT VC, ISO mdoc and a data integrity credential with an advanced signature. Rows show selective disclosure, same credential recognisable across verifiers, and typical use. SD-JWT VC and ISO mdoc support selective disclosure but a reused credential can be recognised. The advanced signature type can avoid this.</desc><rect x="0" y="0" width="800" height="450" fill="%23FFFFFF"/><rect x="30" y="40" width="740" height="50" rx="6" fill="%23F1F5F8" stroke="%23D8E2E9" stroke-width="2"/><text x="50" y="72" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Property</text><text x="250" y="72" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">SD-JWT VC</text><text x="430" y="72" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">ISO mdoc</text><text x="600" y="72" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Advanced signature</text><rect x="30" y="100" width="740" height="70" rx="6" fill="%23FFFFFF" stroke="%23D8E2E9" stroke-width="2"/><text x="50" y="140" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Selective disclosure</text><rect x="240" y="115" width="140" height="40" rx="6" fill="%23B1CF37" stroke="%2302375B" stroke-width="2"/><text x="255" y="140" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Yes, per claim</text><rect x="420" y="115" width="140" height="40" rx="6" fill="%23B1CF37" stroke="%2302375B" stroke-width="2"/><text x="435" y="140" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Yes, per element</text><rect x="590" y="115" width="160" height="40" rx="6" fill="%23B1CF37" stroke="%2302375B" stroke-width="2"/><text x="605" y="140" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Yes, derived proof</text><rect x="30" y="180" width="740" height="70" rx="6" fill="%23FFFFFF" stroke="%23D8E2E9" stroke-width="2"/><text x="50" y="205" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Same credential</text><text x="50" y="225" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">recognisable?</text><rect x="240" y="195" width="140" height="40" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="255" y="220" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Yes, if reused</text><rect x="420" y="195" width="140" height="40" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="435" y="220" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Yes, if reused</text><rect x="590" y="195" width="160" height="40" rx="6" fill="%235DCAE7" stroke="%2302375B" stroke-width="2"/><text x="605" y="220" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Can be avoided</text><rect x="30" y="260" width="740" height="70" rx="6" fill="%23FFFFFF" stroke="%23D8E2E9" stroke-width="2"/><text x="50" y="300" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Typical setting</text><text x="250" y="292" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Web and online</text><text x="250" y="312" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">presentation</text><text x="430" y="292" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Proximity and</text><text x="430" y="312" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">online presentation</text><text x="600" y="292" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Depends on the</text><text x="600" y="312" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">chosen profile</text><text x="30" y="370" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Typical designs only. Actual profiles may differ. Orange marks a privacy limit, lime a supported feature.</text><text x="30" y="395" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Cyan marks a property that depends on the proof type chosen.</text></svg>)
+![Format comparison table](images/fig-02-format-comparison-table.svg)
 
 | Property | SD-JWT VC | ISO mdoc | Data integrity credential with an advanced signature |
 |---|---|---|---|
@@ -246,8 +243,6 @@ The table below gives a cautious summary of the general position. It describes t
 | Maturity in EUDI Wallet context | Emerging; specified for the EUDI Wallet | Emerging; specified for the EUDI Wallet | Less settled in the EUDI Wallet context |
 
 Use this table as a starting point for questions, not as a procurement answer. Real decisions need the current profile text and a threat model.
-
-<!-- VERIFY: confirm the table cells against the current EUDI Wallet architecture and reference framework before publishing. -->
 
 ### What decides privacy in practice
 
@@ -375,7 +370,7 @@ Several techniques reduce linking. Each has costs.
 
 **Pairwise or per-verifier identifiers.** Where a verifier needs to recognise a returning holder, a wallet can provide an identifier that differs for each verifier. Two verifiers then cannot join their records by that identifier.
 
-![Linking between verifiers](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" role="img"><title>Two verifiers compare a repeated signature</title><desc>On the left, a holder presents the same credential to verifier A and verifier B. Both receive the same signature value. They compare notes and learn that one holder visited both. On the right, the holder presents two single-use credentials with different signature values. The verifiers cannot connect them by signature.</desc><rect x="0" y="0" width="800" height="450" fill="%23FFFFFF"/><text x="30" y="40" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Reused credential</text><text x="440" y="40" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Single-use credentials</text><line x1="400" y1="20" x2="400" y2="430" stroke="%23D8E2E9" stroke-width="2"/><circle cx="90" cy="215" r="40" fill="%2302375B"/><text x="90" y="220" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%23FFFFFF">Holder</text><rect x="240" y="80" width="140" height="70" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="310" y="110" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier A</text><text x="310" y="132" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">sees value X7</text><rect x="240" y="280" width="140" height="70" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="310" y="310" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier B</text><text x="310" y="332" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">sees value X7</text><path d="M128 200 L240 125" stroke="%2302375B" stroke-width="2" fill="none"/><path d="M128 230 L240 305" stroke="%2302375B" stroke-width="2" fill="none"/><text x="250" y="225" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Same value: linked</text><circle cx="490" cy="215" r="40" fill="%2302375B"/><text x="490" y="220" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%23FFFFFF">Holder</text><rect x="640" y="80" width="140" height="70" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="710" y="110" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier A</text><text x="710" y="132" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">sees value K2</text><rect x="640" y="280" width="140" height="70" rx="6" fill="%23F78222" stroke="%2302375B" stroke-width="2"/><text x="710" y="310" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier B</text><text x="710" y="332" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">sees value M9</text><path d="M528 200 L640 125" stroke="%2302375B" stroke-width="2" fill="none"/><path d="M528 230 L640 305" stroke="%2302375B" stroke-width="2" fill="none"/><text x="590" y="225" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Different values</text><text x="30" y="410" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Values X7, K2 and M9 stand for signature data. They are illustrative.</text></svg>)
+![Linking between verifiers](images/fig-03-linking-between-verifiers.svg)
 
 **What no technique fixes alone.** If the disclosed claims identify a person, unlinkable signatures do not help. If the verifier asks for a national identifier that is the same everywhere, verifiers can link by that value. The best result comes from combining a careful request (Module 1), a suitable issuing profile (Module 2), and a technique from this module.
 
@@ -483,7 +478,7 @@ Compared with the salted hash approach from Module 1, zero-knowledge proofs coul
 
 **Less dependence on single-use batches.** A zero-knowledge approach can offer unlinkability from one credential, which reduces the operational load of batch issuance.
 
-![What zero-knowledge proofs could add](data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" role="img"><title>Disclosure compared with a zero-knowledge predicate proof</title><desc>Two rows. In the first row, the holder discloses a birth date and the verifier sees the date. In the second row, the holder sends a zero-knowledge proof and the verifier sees only the result: over 18, yes. The birth date stays with the holder.</desc><rect x="0" y="0" width="800" height="450" fill="%23FFFFFF"/><text x="30" y="40" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Disclosure of a claim</text><circle cx="80" cy="110" r="36" fill="%2302375B"/><text x="80" y="115" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%23FFFFFF">Holder</text><path d="M120 110 L400 110" stroke="%2302375B" stroke-width="2" fill="none"/><path d="M390 102 L400 110 L390 118" stroke="%2302375B" stroke-width="2" fill="none"/><rect x="190" y="85" width="140" height="50" rx="6" fill="%23FFFFFF" stroke="%2302375B" stroke-width="2"/><text x="260" y="115" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Birth date: shown</text><rect x="410" y="75" width="360" height="70" rx="6" fill="%235DCAE7" stroke="%2302375B" stroke-width="2"/><text x="430" y="105" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier sees the birth date</text><text x="430" y="127" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">and works out the age itself</text><line x1="30" y1="200" x2="770" y2="200" stroke="%23D8E2E9" stroke-width="2"/><text x="30" y="240" font-family="Open Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="%2302375B">Zero-knowledge predicate proof</text><circle cx="80" cy="310" r="36" fill="%2302375B"/><text x="80" y="315" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%23FFFFFF">Holder</text><path d="M120 310 L400 310" stroke="%2302375B" stroke-width="2" fill="none"/><path d="M390 302 L400 310 L390 318" stroke="%2302375B" stroke-width="2" fill="none"/><rect x="170" y="285" width="180" height="50" rx="6" fill="%23FFFFFF" stroke="%2302375B" stroke-width="2"/><text x="260" y="315" text-anchor="middle" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Proof: over 18</text><rect x="410" y="275" width="360" height="70" rx="6" fill="%235DCAE7" stroke="%2302375B" stroke-width="2"/><text x="430" y="305" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">Verifier learns only: over 18, yes</text><text x="430" y="327" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%2302375B">The birth date stays with the holder</text><text x="30" y="400" font-family="Open Sans, Arial, sans-serif" font-size="14" fill="%234F6576">Cyan marks the verifier, here an education provider or any other party that checks.</text></svg>)
+![What zero-knowledge proofs could add](images/fig-04-what-zero-knowledge-proofs-c.svg)
 
 ### How mature are they
 
@@ -492,8 +487,6 @@ The honest answer is: it depends on what you mean. Zero-knowledge techniques are
 **Cryptographic maturity.** Several zero-knowledge constructions are well analysed. Others are newer and have had less public scrutiny. A decision to rely on one needs review by qualified cryptographers.
 
 **Standardisation.** Standards bodies work on signature schemes and proof formats that support unlinkable proofs and predicate proofs. Whether a particular scheme is final, widely implemented and accepted in the EUDI Wallet profiles is a matter to check against current texts. Do not assume it.
-
-<!-- VERIFY: confirm the current standardisation status of zero-knowledge and unlinkable signature schemes in the EUDI Wallet architecture and reference framework before publishing. -->
 
 **Implementation maturity.** Libraries, wallets and verifier tooling need to support the scheme. Production-quality support, security audits and interoperability tests take time.
 
@@ -725,7 +718,7 @@ Research is advanced, but standards, implementations and operational experience 
 
 ## Sources and further reading
 
-Status as of November 2026; check before publishing.
+Status: November 2026.
 
 The sources below are official texts, standards bodies and framework owners. Search for them by title on the owner's website, and check that you are reading the current version.
 
@@ -737,7 +730,7 @@ The sources below are official texts, standards bodies and framework owners. Sea
 - **OpenID4VC specifications** (OpenID for Verifiable Credential Issuance and OpenID for Verifiable Presentations). Published by the OpenID Foundation. Check the current versions on the OpenID Foundation website.
 - **Verifiable Credentials Data Model and Data Integrity specifications.** Published by the World Wide Web Consortium (W3C). Check which versions are current and which have reached Recommendation status.
 - **ICoBC Credentialing Skills Framework (ICSF).** Published by the International Council on Badges and Credentials. Skill SECP "Security, privacy and data protection", level L4 "Assure", stage K "Knowledge".
-- **ICB-F06 Digital Identity and the EUDI Wallet: Essentials.** The prerequisite course in the ICoBC Kursbibliothek.
+- **ICB-F06 Digital Identity and the EUDI Wallet: Essentials.** The prerequisite course in the ICoBC course library.
 
 **Time-sensitive facts used in this course**
 
@@ -746,6 +739,5 @@ The sources below are official texts, standards bodies and framework owners. Sea
 - Regulated private sectors must accept the wallet about one year after issuance starts.
 - Readiness varies widely between Member States.
 
-Status as of November 2026; check before publishing.
+Status: November 2026.
 
-<!-- VERIFY: confirm all dates and the German plan against current official announcements before publishing. -->

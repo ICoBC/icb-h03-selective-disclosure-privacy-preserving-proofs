@@ -28,5 +28,8 @@
     "Sources and further reading"
   ],
   "final_questions": 10,
-  "practice_questions": 16
+  "practice_questions": 16,
+  "certificate_validity_months": 12,
+  "counts_towards_pathways": [],
+  "pathway_credential": "https://academy.icobc.net/verifiable-credentials/"
 }
